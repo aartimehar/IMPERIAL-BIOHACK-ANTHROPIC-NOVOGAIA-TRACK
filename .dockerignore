@@ -1,0 +1,14 @@
+# The challenge data and anything derived from it must never reach an image.
+data/
+cache/
+outputs/
+submission_files/spectra.mgf
+submission_files/structures.csv
+submission_files/targets.csv
+submission_files/poses/
+**/*.ipynb
+
+.git/
+.venv/
+**/__pycache__/
+*.pyc

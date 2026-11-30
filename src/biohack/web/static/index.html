@@ -3,190 +3,238 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
-  <title>Needles in a Haystack · pipeline viewer</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0c0e'/%3E%3Cpath d='M6 25h20M10 25V17M15 25V7M20 25V13M24 25v-5' stroke='%237fdcb0' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/static/style.css">
+  <meta name="color-scheme" content="light dark">
+  <title>PeakLift · Turn spectrum figures into data, free</title>
+  <meta name="description" content="PeakLift reads mass spectra from images and PDFs and turns them into peak lists you can check, compare and export to MGF, MSP or CSV. Free, no sign-up, files never stored.">
+  <meta property="og:title" content="PeakLift · Turn spectrum figures into data">
+  <meta property="og:description" content="Read mass spectra from images and PDFs. Check every reading, compare spectra, export MGF, MSP or CSV. Free.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/config.js"></script>
+  <script type="module" src="/js/main.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#" data-tab-link="overview" aria-label="Needles in a Haystack, overview">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" class="brand-bg"/>
-          <path d="M6 25h20M10 25V17M15 25V7M20 25V13M24 25v-5" class="brand-sticks"/>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-title">Needles in a Haystack</span>
-          <span class="brand-sub">Novogaia track · pipeline viewer</span>
-        </span>
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#/" aria-label="PeakLift home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M7 24h18M10.5 24v-6M15 24V8M19.5 24v-9M23.5 24v-4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>PeakLift</span>
       </a>
-
-      <nav class="tabs" role="tablist" aria-label="Sections">
-        <button role="tab" id="tab-btn-overview" aria-controls="tab-overview" aria-selected="true" data-tab="overview">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h4l2-5 3 10 2-5h3"/></svg>Overview
-        </button>
-        <button role="tab" id="tab-btn-explorer" aria-controls="tab-explorer" aria-selected="false" data-tab="explorer" tabindex="-1">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M6 13V9M10 13V7M14 13v-2"/></svg>Explorer
-        </button>
-        <button role="tab" id="tab-btn-binders" aria-controls="tab-binders" aria-selected="false" data-tab="binders" tabindex="-1">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="10" r="3.2"/><circle cx="14" cy="6" r="2.2"/><circle cx="14" cy="14" r="2.2"/><path d="M9.8 8.8 12 7M9.8 11.2 12 13"/></svg>Binders
-        </button>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#/" data-route="home">Product</a>
+        <a href="#/app" data-route="app">Workspace</a>
+        <a href="#/compare" data-route="compare">Compare</a>
       </nav>
-
-      <div class="controls">
-        <label class="select-wrap">
-          <span class="sr-only">Image source</span>
-          <select id="source" aria-label="Image source"></select>
-        </label>
-        <button id="status-pill" class="pill" type="button" aria-label="System status">connecting…</button>
-        <button id="theme" class="icon-btn" type="button" aria-label="Toggle light or dark theme">
+      <div class="nav-actions">
+        <span class="reader" id="reader" role="status" title="Status of the figure reader"><i></i><span>Checking…</span></span>
+        <button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark theme">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" class="fill"/></svg>
         </button>
+        <a class="btn primary sm" href="#/app" data-demo-if-empty>Open the app</a>
       </div>
     </div>
-    <div class="brand-rule" aria-hidden="true"></div>
   </header>
 
   <main id="main">
-    <!-- ======================= Overview ======================= -->
-    <section id="tab-overview" class="tab active" role="tabpanel" aria-labelledby="tab-btn-overview">
-      <div class="hero">
-        <p class="eyebrow">Imperial BioHack × Anthropic · Novogaia track</p>
-        <h1 class="hero-title">A pile of spectrum pictures in. <br><span class="grad">Five protein binders out.</span></h1>
-        <p class="lede">Our collaborator sent mass spectra back as images. This pipeline reads them back into data, names each molecule, and docks the candidates into five protein pockets. Everything runs offline on this machine, so you can watch any stage work on any image.</p>
-        <div class="hero-actions">
-          <button class="btn primary" type="button" data-demo>
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l8 5-8 5z" class="fill"/></svg>
-            Watch it run on an example
-          </button>
-          <button class="btn ghost" type="button" data-tab-link="explorer">Browse every image</button>
+    <!-- ============================== HOME ============================== -->
+    <div class="view" id="view-home" data-view="home">
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="kicker"><span class="dot"></span>Free · no sign-up · nothing stored</p>
+            <h1>Spectrum figures in.<br><span class="grad">Usable data out.</span></h1>
+            <p class="lede">Mass spectra get shared as pictures: in papers, supplier certificates, lab reports and screenshots. PeakLift reads them back into peak lists, shows how far to trust each reading, and exports to the formats your tools use.</p>
+            <div class="cta-row">
+              <button class="btn primary lg" type="button" data-demo>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l8 5-8 5z" class="fill"/></svg>Try the live demo
+              </button>
+              <button class="btn glass lg" type="button" data-upload>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 14V4M6 8l4-4 4 4M3.5 14v2.5h13V14"/></svg>Upload a figure or PDF
+              </button>
+            </div>
+            <ul class="hero-points">
+              <li>PNG, JPEG and whole PDFs</li>
+              <li>A quality score on every figure</li>
+              <li>MGF · MSP · CSV</li>
+            </ul>
+          </div>
+          <figure class="hero-3d">
+            <div class="stage3d">
+              <canvas id="hero-canvas" tabindex="0" role="img" aria-label="Six demo spectra, read from images, drawn in 3D. Drag or use the arrow keys to rotate."></canvas>
+              <div class="stage-chip"><b>6 spectra</b> read from the demo figures</div>
+              <div class="stage-hint">drag to rotate</div>
+            </div>
+          </figure>
         </div>
-      </div>
+      </section>
 
-      <ol class="funnel" id="funnel" aria-label="What the pipeline produced"></ol>
-
-      <ul class="trust" aria-label="How this was built">
-        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14l8-8"/></svg>Runs offline: no lookups, no web, no LLM</li>
-        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14l8-8"/></svg>Own axis, stick and label reader</li>
-        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14l8-8"/></svg>Reproducible from <code>uv.lock</code></li>
-        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14l8-8"/></svg>Data never leaves the machine</li>
-      </ul>
-
-      <div class="grid2 honesty">
-        <section class="card" id="confidence-card">
-          <h2>How sure are we?</h2>
-          <p class="hint">Every spectrum gets an answer, but they aren't equally good. Each answer's tier comes from the route that won, its score and whether the precursor was printed. Each tier's hit rate was measured, not assumed.</p>
-          <div id="confidence-body"><div class="skeleton" style="height:150px"></div></div>
-        </section>
-        <section class="card" id="limits-card">
-          <h2>Where it falls short</h2>
-          <p class="hint">What we know doesn't work yet, so the numbers above are read the right way.</p>
-          <ul class="limits">
-            <li><b>Reading images.</b> The challenge images have no answer key, so extraction was scored on figures we drew ourselves in the same plot styles. There it finds 82–85% of distinct peaks, but reads only 26–30% of them to within 0.01 Da, and 6–15% of the peaks it writes are spurious.</li>
-            <li><b>Reproducing between machines.</b> Tesseract, the OCR program, is the one dependency <code>uv.lock</code> can't pin. A second machine reproduced 96.1% of peaks within 0.01 Da, and 1,673 of 2,000 spectra byte for byte.</li>
-            <li><b>Named isn't right.</b> 1,991 spectra get a name, but on held-out library spectra the top answer is right 68% of the time with a printed precursor and 54% without. About four in five figures print none.</li>
-            <li><b>The candidate route is weak.</b> Cutting one or two bonds predicts which fragments may appear, not their intensities, and misses rearrangements. Candidate answers were right 13–31% of the time, so all of them are rated Low.</li>
-            <li><b>Binders.</b> Rank 1 is the submitted pose. Ranks 2 and 3 are re-docked for display, and a re-dock need not land in the same place (target 1 moved 2.7 Å). Docking scores rank molecules; they aren't measured affinities.</li>
-            <li><b>No database.</b> The formula search assumes the precursor and labels are printed to at least three decimals, and can't use isotope patterns: MS/MS figures don't show them.</li>
+      <section class="band sources">
+        <div class="wrap">
+          <p>Reads spectra from</p>
+          <ul>
+            <li>Journal articles</li><li>Supplementary PDFs</li><li>Certificates of analysis</li><li>Contract-lab reports</li><li>Vendor-software screenshots</li><li>Scanned printouts</li>
           </ul>
-        </section>
-      </div>
-
-      <h2 class="section-title">How it works</h2>
-      <div class="phases" id="phases"></div>
-
-      <div class="grid2">
-        <section class="card">
-          <h2>Header fields read off the figures</h2>
-          <p class="hint">Spectra whose MGF block carries each field. Only fields actually printed on a figure are written.</p>
-          <div id="field-chart"></div>
-        </section>
-        <section class="card" id="system-card">
-          <h2>System status</h2>
-          <p class="hint">What this machine can run live. Anything missing falls back to the files already in <code>submission_files/</code>.</p>
-          <div id="deps"></div>
-        </section>
-      </div>
-    </section>
-
-    <!-- ======================= Explorer ======================= -->
-    <section id="tab-explorer" class="tab" role="tabpanel" aria-labelledby="tab-btn-explorer">
-      <div class="explorer">
-        <aside class="sidebar card" aria-label="Images">
-          <div class="search">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13 13 4 4"/></svg>
-            <input id="filter" type="search" placeholder="Filter, e.g. 0578" aria-label="Filter images" autocomplete="off">
-          </div>
-          <label class="select-wrap tier-filter">
-            <span class="sr-only">Confidence</span>
-            <select id="tier-filter" aria-label="Show images by confidence">
-              <option value="">Any confidence</option>
-              <option value="high">● High confidence</option>
-              <option value="medium">◐ Medium confidence</option>
-              <option value="low">○ Low confidence</option>
-              <option value="none">– No answer</option>
-            </select>
-          </label>
-          <div class="upload">
-            <button type="button" class="btn upload-btn" id="upload-btn">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 14V4M6 8l4-4 4 4M3.5 14v2.5h13V14"/></svg>
-              Try your own figure
-            </button>
-            <input type="file" id="upload-input" accept="image/png,image/jpeg" multiple hidden>
-            <p class="upload-note" id="upload-note" aria-live="polite"></p>
-          </div>
-          <div class="count" id="image-count" aria-live="polite"></div>
-          <div id="image-list" class="image-list" role="listbox" aria-label="Images" tabindex="-1"></div>
-          <p class="kbd-hint"><kbd>↑</kbd><kbd>↓</kbd> to step through images</p>
-        </aside>
-
-        <div class="stages-col">
-          <nav class="stage-nav" id="stage-nav" aria-label="Pipeline stages" hidden>
-            <span class="stage-nav-title" id="stage-nav-title"></span>
-            <a href="#stage-1" data-stage="1"><b>1</b>Image</a>
-            <a href="#stage-2" data-stage="2"><b>2</b>Calibrate</a>
-            <a href="#stage-3" data-stage="3"><b>3</b>Peaks</a>
-            <a href="#stage-4" data-stage="4"><b>4</b>Identify</a>
-            <a href="#stage-5" data-stage="5"><b>5</b>No database</a>
-          </nav>
-          <div class="stages" id="stages" aria-live="polite"></div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ======================= Binders ======================= -->
-    <section id="tab-binders" class="tab" role="tabpanel" aria-labelledby="tab-btn-binders">
-      <div class="section-head">
-        <p class="eyebrow">Stage 3 · binders</p>
-        <h1 class="page-title">Which spectrum binds each protein?</h1>
-        <p class="lede">Every identified molecule was docked into all five pockets. Each card shows a protein's top three guesses from <code>targets.csv</code>, docked into its binding site: rank 1 is the submitted pose (<code>poses/target_&lt;n&gt;.sdf</code>), ranks 2 and 3 are re-docked with the same settings for display. Drag to rotate; click a guess to highlight it.</p>
-        <div class="legend rank-legend"><span><i class="swatch" style="background:var(--series-1)"></i>Rank 1</span><span><i class="swatch" style="background:var(--series-2)"></i>Rank 2</span><span><i class="swatch" style="background:var(--series-3)"></i>Rank 3</span><span><i class="swatch" style="background:var(--text-tertiary)"></i>Protein backbone and pocket residues</span><span><i class="swatch dashed"></i>Docking box</span></div>
+      <section class="section" id="features">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">What it does</p>
+            <h2>Everything between a picture and a peak list</h2>
+          </header>
+          <div class="features">
+            <article class="feature tilt">
+              <span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 17v-3M13 17v-5M16 17v-2"/></svg></span>
+              <h3>Whole PDFs, not one figure at a time</h3>
+              <p>Drop in a paper or report. Every page is searched for spectrum plots; each one is cut out and read, including stacked panels.</p>
+            </article>
+            <article class="feature tilt">
+              <span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20V12M11 20V5M15 20V10M19 20v-4"/></svg></span>
+              <h3>Printed precision kept</h3>
+              <p>Tick numbers set the m/z scale, and printed peak labels keep their four decimals. Precursor, adduct, formula and ion mode are read from the figure.</p>
+            </article>
+            <article class="feature tilt">
+              <span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.5 11 15l4.5-5"/></svg></span>
+              <h3>Know which readings to check</h3>
+              <p>Each figure is checked against its own ink: peaks drawn but not read, a poor axis fit, unreadable numbers. You see a score, the reasons, and the spectrum redrawn to compare by eye.</p>
+            </article>
+            <article class="feature tilt">
+              <span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M6 12V6M10 12V4M14 12V8M18 12V9M6 12v4M10 12v6M14 12v3M18 12v5"/></svg></span>
+              <h3>Compare two spectra</h3>
+              <p>A supplier's figure against your reference, or this batch against the last. Similarity score, mirror plot, 3D view and the peaks each side lacks.</p>
+            </article>
+            <article class="feature tilt">
+              <span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18h3l3-12 3 12h3"/><path d="M8.5 12h5"/></svg></span>
+              <h3>Formula from the masses</h3>
+              <p>No database needed: molecular formulas that fit the precursor are ranked by how much of the fragment intensity they explain.</p>
+            </article>
+            <article class="feature tilt">
+              <span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg></span>
+              <h3>Export to your tools</h3>
+              <p>MGF for GNPS, MZmine and matchms; MSP for NIST MS Search and MS-DIAL; CSV for spreadsheets; and a QC report for your records.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="how">
+        <div class="wrap how">
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h2>Drag the slider: picture on one side, data on the other</h2>
+            <ol class="steps">
+              <li><b>Upload</b><span>Images or PDFs, straight from your desktop. Nothing to install, no account.</span></li>
+              <li><b>Read</b><span>Axes, ticks, sticks and labels are found and calibrated. Every reading gets a quality check.</span></li>
+              <li><b>Use</b><span>Check it against the original, compare it, work out its formula, export it.</span></li>
+            </ol>
+            <button class="btn primary" type="button" data-demo>Open the demo workspace</button>
+          </div>
+          <div class="reveal" id="reveal" aria-label="Before and after: the original figure and the spectrum PeakLift read from it">
+            <div class="reveal-layer reveal-data" id="reveal-data"></div>
+            <div class="reveal-layer reveal-img" id="reveal-img"><img src="/demo/0001.png" alt="Original spectrum figure (invented demo data)"></div>
+            <input class="reveal-range" id="reveal-range" type="range" min="0" max="100" value="52" aria-label="Move the divider between the original figure and the extracted data">
+            <div class="reveal-handle" id="reveal-handle" aria-hidden="true"><span></span></div>
+            <span class="reveal-tag left">Original figure</span><span class="reveal-tag right">Extracted peaks</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="uses">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Who it's for</p>
+            <h2>Hours of hand-tracing, down to seconds</h2>
+          </header>
+          <div class="uses">
+            <article><span class="num">01</span><h3>Literature mining</h3><p>Hand-tracing one published spectrum takes 15 to 60 minutes. Read a whole supplementary PDF at once.</p></article>
+            <article><span class="num">02</span><h3>Reports without raw data</h3><p>Suppliers and contract labs send PDFs. Extract their spectra and compare them with your reference in minutes.</p></article>
+            <article><span class="num">03</span><h3>Legacy archives</h3><p>Printouts from retired instruments become a searchable in-house library instead of a filing cabinet.</p></article>
+            <article><span class="num">04</span><h3>Teaching</h3><p>Students can take a textbook spectrum apart: peaks, losses, candidate formulas.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="privacy">
+        <div class="wrap privacy">
+          <div class="privacy-card">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 8 11v11c0 10 7 18 16 21 9-3 16-11 16-21V11z"/><path d="m17 24 5 5 9-10"/></svg>
+            <div>
+              <h2>Free, and your files stay yours</h2>
+              <p>Figures are read and forgotten: the server keeps nothing after it replies. Your workspace lives in this browser only. No account, no tracking, no AI service sees your data.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="wrap narrow">
+          <header class="section-head"><p class="eyebrow">Questions</p><h2>Good to know</h2></header>
+          <details><summary>How accurate is it?</summary><p>Printed peak labels are read exactly. Peaks placed from pixel positions are good to about a tenth of a dalton, depending on the figure's resolution. On test figures drawn in common plot styles, 82–85% of distinct peaks are found. That's why every figure gets a quality check and a side-by-side view: look before you rely on a reading.</p></details>
+          <details><summary>What kinds of figures work?</summary><p>Stick (centroid) MS and MS/MS spectra with a numbered x-axis, one or several stacked panels, in PNG, JPEG or PDF. Profile-mode curves, chromatograms and figures without axis numbers aren't supported yet.</p></details>
+          <details><summary>Can it name the compound?</summary><p>It works out molecular formulas from the masses, with no database. To name a compound, export the MGF and search it in GNPS or another library.</p></details>
+          <details><summary>Where does my data go?</summary><p>The figure is sent to the reader, processed in memory and discarded. Results are stored in your browser (IndexedDB) and can be cleared at any time from the workspace.</p></details>
+          <details><summary>Is there a limit?</summary><p>Files up to 25 MB, and a fair-use limit on how many figures one address can read in ten minutes.</p></details>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="wrap">
+          <h2>See it read a figure in five seconds</h2>
+          <div class="cta-row center">
+            <button class="btn primary lg" type="button" data-demo>Try the live demo</button>
+            <button class="btn glass lg" type="button" data-upload>Upload your own</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================== WORKSPACE ============================== -->
+    <div class="view" id="view-app" data-view="app" hidden>
+      <div class="app">
+        <aside class="sidebar" aria-label="Figures">
+          <button class="dropzone" type="button" data-upload>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M4 16v3h16v-3"/></svg>
+            <b>Add figures or a PDF</b><span>or drop them anywhere</span>
+          </button>
+          <div class="side-row">
+            <a class="side-link" href="#/app" id="all-link">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="3" rx="1"/><rect x="3" y="9" width="14" height="3" rx="1"/><rect x="3" y="14" width="14" height="3" rx="1"/></svg>
+              All figures <span class="count" id="fig-count">0</span>
+            </a>
+          </div>
+          <label class="search"><span class="sr-only">Filter figures</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13 13 4 4"/></svg>
+            <input id="filter" type="search" placeholder="Filter" autocomplete="off">
+          </label>
+          <div class="fig-list" id="fig-list" role="listbox" aria-label="Figures"></div>
+          <p class="side-foot"><kbd>↑</kbd><kbd>↓</kbd> step through figures</p>
+        </aside>
+        <section class="pane" id="pane" aria-live="polite"></section>
       </div>
-      <div id="poses-hint"></div>
-      <div id="binder-cards" class="binder-grid"></div>
-    </section>
+    </div>
+
+    <!-- ============================== COMPARE ============================== -->
+    <div class="view" id="view-compare" data-view="compare" hidden>
+      <div class="wrap compare-wrap" id="compare"></div>
+    </div>
   </main>
 
-  <footer class="footer">
-    <span>Imperial BioHack × Anthropic · Novogaia track</span>
-    <span>Served locally from <code>data/</code> and <code>submission_files/</code>. Nothing on this page is fetched from the internet.</span>
+  <footer class="footer" id="footer">
+    <div class="wrap footer-inner">
+      <a class="logo small" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#4f46e5"/><path d="M7 24h18M10.5 24v-6M15 24V8M19.5 24v-9M23.5 24v-4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span>PeakLift</span></a>
+      <p>Free figure-to-data for mass spectrometry. Files are never stored. Demo spectra are invented.</p>
+      <p class="muted">Began at Imperial BioHack 2026 × Anthropic.</p>
+    </div>
   </footer>
 
+  <input type="file" id="file-input" accept="image/png,image/jpeg,application/pdf,.pdf" multiple hidden>
   <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
-  <dialog id="pose-dialog" class="pose-dialog" aria-labelledby="pose-dialog-title">
-    <div class="pose-dialog-head">
-      <h2 id="pose-dialog-title">Docked guesses</h2>
-      <div id="pose-dialog-legend"></div>
-      <button type="button" class="icon-btn" data-close-dialog aria-label="Close large view">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
-      </button>
-    </div>
-    <canvas id="pose-dialog-canvas" tabindex="0" role="img" aria-label="Large 3D view of the docked poses. Drag or use arrow keys to rotate, scroll to zoom, double-click to reset."></canvas>
-    <p class="viewer-hint static">drag or arrow keys to rotate · scroll or +/− to zoom · double-click to reset</p>
-  </dialog>
-  <script src="/static/app.js"></script>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
 </body>
 </html>

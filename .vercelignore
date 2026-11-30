@@ -1,0 +1,12 @@
+# Vercel serves only the static website. Upload nothing else, so data/,
+# cache/ and outputs/ can never reach it even from `vercel deploy` on a
+# machine that has them.
+/*
+!/vercel.json
+!/src
+/src/*
+!/src/biohack
+/src/biohack/*
+!/src/biohack/web
+/src/biohack/web/*
+!/src/biohack/web/static

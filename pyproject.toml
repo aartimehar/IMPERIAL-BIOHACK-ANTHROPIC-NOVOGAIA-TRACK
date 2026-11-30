@@ -1,7 +1,7 @@
 [project]
-name = "biohack2026-submission"
-version = "0.1.0"
-description = "Imperial Biohack 2026 — spectra to binders. Your submission."
+name = "peaklift"
+version = "1.0.0"
+description = "PeakLift: read mass spectra from images and PDFs into peak lists you can check, compare and export."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -9,6 +9,7 @@ dependencies = [
     "numpy>=2.4.6",
     "opencv-python-headless>=5.1.0.95",
     "pillow>=13.0.0",
+    "pypdfium2>=4.30",
     "pytesseract>=0.3.13",
     "rdkit>=2026.9.2",
     "scipy>=1.17.1",
@@ -16,6 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
+peaklift = "biohack.web.server:main"
 biohack-extract = "biohack.extract.cli:main"
 biohack-identify = "biohack.identify.cli:main"
 biohack-audit = "biohack.extract.audit:main"
