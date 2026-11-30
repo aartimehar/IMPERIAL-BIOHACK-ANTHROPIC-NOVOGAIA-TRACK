@@ -515,7 +515,7 @@ function renderFigure(fig) {
       <div>${fig.status === "error"
         ? `<h2>This figure couldn't be read</h2><p class="err">${esc(fig.error)}</p><button class="btn primary" type="button" data-retry="${fig.id}">Try again</button>`
         : `<h2>${fig.status === "reading" ? "Reading the figure…" : state.reader === "online" ? "Queued" : "Waiting for the reader"}</h2>
-           <p class="muted">${fig.status === "reading" ? "Finding the axes, reading tick numbers and labels, measuring every stick. This takes a few seconds." : state.reader === "waking" ? "The free server sleeps when idle and takes up to a minute to wake." : state.reader === "online" ? "It'll start in a moment." : "The reader is offline. The figure will be read when it's back."}</p>`}</div>
+           <p class="muted">${fig.status === "reading" ? "Finding the axes, reading tick numbers and labels, measuring every stick. On the free server this takes 20–40 seconds per figure." : state.reader === "waking" ? "The free server sleeps when idle and takes up to a minute to wake." : state.reader === "online" ? "It'll start in a moment." : "The reader is offline. The figure will be read when it's back."}</p>`}</div>
     </section>`;
     $("#pane").innerHTML = html;
     return;
