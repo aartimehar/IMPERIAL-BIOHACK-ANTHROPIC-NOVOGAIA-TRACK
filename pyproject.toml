@@ -1,0 +1,37 @@
+[project]
+name = "biohack2026-submission"
+version = "0.1.0"
+description = "Imperial Biohack 2026 — spectra to binders. Your submission."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.4.6",
+    "opencv-python-headless>=5.1.0.95",
+    "pillow>=13.0.0",
+    "pytesseract>=0.3.13",
+    "rdkit>=2026.9.2",
+    "scipy>=1.17.1",
+    "tqdm>=4.70.1",
+]
+
+[project.scripts]
+biohack-extract = "biohack.extract.cli:main"
+biohack-identify = "biohack.identify.cli:main"
+biohack-audit = "biohack.extract.audit:main"
+biohack-validate = "biohack.validate.cli:main"
+biohack-bind = "biohack.bind.cli:main"
+biohack-web = "biohack.web.server:main"
+biohack-check = "biohack.check:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/biohack"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

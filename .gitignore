@@ -1,0 +1,30 @@
+# The challenge data is a third-party spectral library and our images.
+# Ours to lend, not to republish. See CLAUDE.md.
+#
+# Ignored by DIRECTORY, not by extension: a rule like *.mgf misses the
+# notebooks, caches and plots that contain the same data in another
+# shape.
+data/
+cache/
+outputs/
+
+# Notebook outputs embed peak lists and rendered spectra in the .ipynb
+# JSON, so they leak the data even when the data file itself is
+# ignored. Clear outputs before committing.
+.ipynb_checkpoints/
+
+.venv/
+__pycache__/
+*.pyc
+
+# macOS directory metadata.
+.DS_Store
+
+# Generated submission outputs: extracted peak lists, identifications and
+# docked poses are derived from the challenge data, so they stay local.
+# The example files in submission_files/example_submission_files/ are
+# invented and remain tracked.
+/submission_files/spectra.mgf
+/submission_files/structures.csv
+/submission_files/targets.csv
+/submission_files/poses/*.sdf
