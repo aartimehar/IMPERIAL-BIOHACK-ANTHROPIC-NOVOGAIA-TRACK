@@ -17,7 +17,8 @@ RUN apt-get update \
 RUN pip install --no-cache-dir uv==0.13.10
 
 # Hugging Face runs containers as user 1000.
-RUN useradd --create-home --uid 1000 app
+RUN useradd --create-home --uid 1000 app \
+    && mkdir -p /home/app/peaklift && chown app:app /home/app/peaklift
 WORKDIR /home/app/peaklift
 ENV UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy UV_COMPILE_BYTECODE=1
 
