@@ -1,0 +1,16 @@
+# Render Blueprint for the PeakLift API (the figure reader).
+# Render builds the Dockerfile from this repository and sets PORT itself.
+# Set up: https://dashboard.render.com/blueprint/new -> pick this repository.
+services:
+  - type: web
+    name: peaklift-api
+    runtime: docker
+    plan: free
+    branch: peaklift-product
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # The website allowed to call this API from a browser.
+      - key: PEAKLIFT_ALLOWED_ORIGINS
+        value: https://peaklift-project.vercel.app

@@ -24,7 +24,7 @@ Browser (static site on Vercel)              API (container with Tesseract)
 
 - **The API is stateless.** Every request carries what it needs and gets the whole answer back. Nothing is written to disk beyond a temporary file deleted before the reply, and there are no sessions or cookies. Your workspace lives in your browser.
 - **No paid services.** Reading uses the code in this repository and Tesseract (open-source OCR). No AI or other paid API is called, so a visitor's upload costs nothing beyond hosting.
-- **Why two parts:** Vercel serves static sites and short functions, but can't install Tesseract. The API therefore runs in a small container, for example on Hugging Face Spaces' free CPU tier, and the website calls it.
+- **Why two parts:** Vercel serves static sites and short functions, but can't install Tesseract. The API therefore runs in a small container, for example on Render's free tier, and the website calls it.
 
 The extraction pipeline itself is under `src/biohack/extract/`, and the formula search is `src/biohack/identify/denovo.py`.
 
@@ -41,21 +41,18 @@ Open `http://127.0.0.1:8000/#/demo` to go straight to the demo.
 
 ## Deploy
 
-### 1. The API: Hugging Face Spaces (free)
+### 1. The API: Render (free)
 
-1. Create a new Space with the **Docker** SDK.
-2. Push this repository to it. The Space's `README.md` needs this front matter (keep it in the Space only):
-   ```yaml
-   ---
-   title: PeakLift API
-   sdk: docker
-   app_port: 7860
-   ---
-   ```
-3. In the Space's settings, add the variable `PEAKLIFT_ALLOWED_ORIGINS` = your Vercel address, e.g. `https://peaklift.vercel.app`.
-4. Check `https://<your-space>.hf.space/api/health` returns `"ok": true`.
+[render.yaml](render.yaml) is a Render Blueprint for the API.
 
-The [Dockerfile](Dockerfile) works on any container host: Render, Fly.io, Railway, Cloud Run. Free Spaces sleep when idle and take up to a minute to wake. The site shows "Reader waking up…" while that happens, and the demo never needs the API.
+1. Sign up at https://render.com with GitHub.
+2. Open https://dashboard.render.com/blueprint/new, pick this repository, and click **Apply**. Render builds the [Dockerfile](Dockerfile) on the free plan.
+3. When it's live, check `https://<service>.onrender.com/api/health` returns `"ok": true`.
+4. If your website isn't at `https://peaklift-project.vercel.app`, change `PEAKLIFT_ALLOWED_ORIGINS` in the service's **Environment** settings.
+
+The reader needs about 110 MB of memory, so the free 512 MB instance is enough. Free services sleep after about 15 minutes idle and take up to a minute to wake. The site shows "Reader waking up…" while that happens, and the demo never needs the API.
+
+The Dockerfile also runs on Google Cloud Run, Fly.io, Railway or Koyeb. Hugging Face Spaces works too, but Docker Spaces now need a PRO subscription.
 
 | API setting (environment) | Default | |
 | --- | --- | --- |

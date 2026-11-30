@@ -1,5 +1,5 @@
 # PeakLift API (and a copy of the website), for any container host.
-# On Hugging Face Spaces it serves on port 7860.
+# Listens on $PORT (7860 unless the host sets it; Render sets its own).
 #
 #   docker build -t peaklift .
 #   docker run -p 7860:7860 -e PEAKLIFT_ALLOWED_ORIGINS=https://your-site.vercel.app peaklift
@@ -14,7 +14,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends tesseract-ocr libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /uvx /bin/
+RUN pip install --no-cache-dir uv==0.13.10
 
 # Hugging Face runs containers as user 1000.
 RUN useradd --create-home --uid 1000 app

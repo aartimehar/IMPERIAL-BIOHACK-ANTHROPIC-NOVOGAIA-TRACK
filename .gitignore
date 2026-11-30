@@ -28,3 +28,5 @@ __pycache__/
 /submission_files/structures.csv
 /submission_files/targets.csv
 /submission_files/poses/*.sdf
+.vercel
+.env*
